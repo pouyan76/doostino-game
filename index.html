@@ -6,25 +6,67 @@
 <title>حکم دوستینو</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;padding:15px;background:#160d29;color:white;font-family:Tahoma;text-align:center}
-h2{color:#e7c477}
-.table{height:410px;border:6px solid #bd9149;border-radius:40px;background:#176047;position:relative;margin:15px 0}
-.player{position:absolute;background:#251735;border:1px solid #e7c477;border-radius:12px;padding:8px;font-size:12px}
-.avatar{width:45px;height:45px;border-radius:50%;background:#574078;margin:auto;font-size:27px}
-.top{top:8px;left:40%}
-.bottom{bottom:8px;left:40%}
-.left{left:5px;top:42%}
-.right{right:5px;top:42%}
-.center{position:absolute;top:42%;left:30%;width:40%;font-size:20px}
-.cards{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
-.card{width:48px;height:72px;background:#fff;color:#222;border-radius:7px;border:1px solid #c9aa66;font-size:20px;font-weight:bold}
-.red{color:#d22}
-button{background:#7541a5;color:white;border:0;border-radius:10px;padding:12px;margin:4px;font-weight:bold}
+body{
+ margin:0;padding:14px;background:#10091d;color:white;
+ font-family:Tahoma;text-align:center
+}
+h2{color:#edce83}
+.table{
+ height:390px;background:radial-gradient(#237653,#10432f);
+ border:8px ridge #bd9149;border-radius:38px;
+ position:relative;margin:15px 0;box-shadow:0 8px 25px #000
+}
+.player{
+ position:absolute;background:#251735;border:2px solid #d5b66b;
+ border-radius:14px;padding:7px 12px;font-size:12px
+}
+.avatar{
+ width:42px;height:42px;border-radius:50%;
+ background:linear-gradient(140deg,#d9bd79,#60417c);
+ margin:auto;font-size:26px
+}
+.top{top:5px;left:40%}
+.bottom{bottom:5px;left:40%}
+.left{left:4px;top:42%}
+.right{right:4px;top:42%}
+.center{position:absolute;top:43%;left:30%;width:40%;font-size:23px}
+.cards{
+ display:flex;flex-wrap:wrap;justify-content:center;gap:6px;
+ direction:ltr;margin:12px auto
+}
+.card{
+ width:48px;height:76px;background:linear-gradient(135deg,#fff,#eee);
+ color:#17121b;border:2px solid #d5b66b;border-radius:7px;
+ position:relative;font-weight:bold;box-shadow:0 3px 7px #0008;
+ cursor:pointer;padding:3px
+}
+.card.red{color:#c51d35}
+.card.selected{transform:translateY(-13px);border:3px solid #e8c66e}
+.rank{font-size:17px;line-height:20px}
+.suit{font-size:24px}
+.face{
+ height:43px;margin-top:1px;border:1px solid #bd9b54;
+ border-radius:3px;overflow:hidden;
+ background:linear-gradient(135deg,#342044,#a57a38,#342044);
+ color:#ffe6a1;display:flex;align-items:center;
+ justify-content:center;font-size:25px;
+ text-shadow:1px 2px 2px #000
+}
+.face.king{background:linear-gradient(135deg,#193c31,#d0a344,#511d32)}
+.face.jack{background:linear-gradient(135deg,#203d65,#d5b76d,#542b39)}
+.face.queen{background:linear-gradient(135deg,#53204b,#d8b66d,#253e5b)}
+button{
+ background:linear-gradient(135deg,#8050ac,#43215f);
+ color:white;border:1px solid #d8b66c;border-radius:10px;
+ padding:11px 15px;margin:4px;font-weight:bold
+}
+#status{color:#f1d78f;min-height:25px}
 </style>
 </head>
 <body>
 <h2>💜 دوستینو | بازی حکم</h2>
 <p>میز بازی چهار نفره</p>
+
 <div class="table">
  <div class="player top"><div class="avatar">👤</div>بازیکن دوم</div>
  <div class="player left"><div class="avatar">👤</div>بازیکن سوم</div>
@@ -32,25 +74,51 @@ button{background:#7541a5;color:white;border:0;border-radius:10px;padding:12px;m
  <div class="player bottom"><div class="avatar">👤</div>شما</div>
  <div class="center">🂠<br>خال حکم</div>
 </div>
+
 <h3>کارت‌های شما</h3>
 <div class="cards" id="cards"></div>
+
 <h3>انتخاب خال حکم</h3>
 <button onclick="trump('♠ پیک')">♠ پیک</button>
 <button onclick="trump('♥ دل')">♥ دل</button>
 <button onclick="trump('♦ خشت')">♦ خشت</button>
 <button onclick="trump('♣ گشنیز')">♣ گشنیز</button>
-<p id="status">نسخه نمایشی بازی حکم</p>
+<p id="status">یک کارت را انتخاب کنید</p>
+
 <script>
-const cards=[['K','♠'],['J','♠'],['10','♠'],['A','♥'],['K','♥'],['Q','♦'],['10','♦'],['K','♣'],['Q','♣'],['J','♣'],['9','♥'],['8','♦'],['7','♣']];
+const cards=[
+ ['K','♠','king'],['J','♠','jack'],['10','♠',''],
+ ['A','♥',''],['K','♥','king'],['Q','♦','queen'],
+ ['10','♦',''],['K','♣','king'],['Q','♣','queen'],
+ ['J','♣','jack'],['9','♥',''],['8','♦',''],['7','♣','']
+];
+
 const area=document.getElementById('cards');
-cards.forEach(c=>{
+
+cards.forEach((c)=>{
  const b=document.createElement('button');
- b.className='card '+(c[1]==='♥'||c[1]==='♦'?'red':'');
- b.textContent=c[0]+c[1];
- b.onclick=()=>document.getElementById('status').textContent='کارت '+c[0]+c[1]+' انتخاب شد';
+ const red=c[1]==='♥'||c[1]==='♦';
+ b.className='card '+(red?'red':'');
+ let face='';
+ if(c[2]){
+   const symbol=c[2]==='king'?'♛':c[2]==='queen'?'♕':'♞';
+   face='<div class="face '+c[2]+'">'+symbol+'</div>';
+ }else{
+   face='<div class="face">'+c[1]+'</div>';
+ }
+ b.innerHTML='<div class="rank">'+c[0]+'</div>'+face+
+ '<div class="suit">'+c[1]+'</div>';
+ b.onclick=()=>{
+   document.querySelectorAll('.card').forEach(x=>x.classList.remove('selected'));
+   b.classList.add('selected');
+   document.getElementById('status').textContent='کارت '+c[0]+c[1]+' انتخاب شد';
+ };
  area.appendChild(b);
 });
-function trump(s){document.getElementById('status').textContent='خال حکم: '+s}
+
+function trump(s){
+ document.getElementById('status').textContent='خال حکم انتخاب شد: '+s;
+}
 </script>
 </body>
 </html>
