@@ -7,63 +7,80 @@
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;padding:14px;background:#10091d;color:white;
- font-family:Tahoma;text-align:center
+ margin:0;background:#10091d;color:#fff;
+ font-family:Tahoma;text-align:center;padding:12px
 }
-h2{color:#edce83}
+h2{color:#e8c879}
 .table{
- height:390px;background:radial-gradient(#237653,#10432f);
- border:8px ridge #bd9149;border-radius:38px;
- position:relative;margin:15px 0;box-shadow:0 8px 25px #000
+ height:350px;position:relative;margin:15px 0;
+ border:9px ridge #bd9149;border-radius:38px;
+ background:radial-gradient(ellipse,#27865d,#10432f 75%);
+ box-shadow:0 10px 25px #000
 }
 .player{
- position:absolute;background:#251735;border:2px solid #d5b66b;
- border-radius:14px;padding:7px 12px;font-size:12px
+ position:absolute;background:#251735;
+ border:2px solid #d6b66e;border-radius:12px;
+ padding:6px 10px;font-size:12px
 }
 .avatar{
- width:42px;height:42px;border-radius:50%;
- background:linear-gradient(140deg,#d9bd79,#60417c);
- margin:auto;font-size:26px
+ width:38px;height:38px;border-radius:50%;
+ background:linear-gradient(135deg,#d9bd79,#60417c);
+ margin:auto;font-size:25px
 }
-.top{top:5px;left:40%}
-.bottom{bottom:5px;left:40%}
-.left{left:4px;top:42%}
-.right{right:4px;top:42%}
-.center{position:absolute;top:43%;left:30%;width:40%;font-size:23px}
+.top{top:4px;left:40%}
+.bottom{bottom:4px;left:40%}
+.left{left:4px;top:43%}
+.right{right:4px;top:43%}
+.center{
+ position:absolute;top:43%;left:30%;width:40%;
+ font-size:22px;color:#ffe4a0
+}
 .cards{
- display:flex;flex-wrap:wrap;justify-content:center;gap:6px;
- direction:ltr;margin:12px auto
+ display:flex;flex-wrap:wrap;justify-content:center;
+ gap:6px;direction:ltr;margin:15px auto
 }
 .card{
- width:48px;height:76px;background:linear-gradient(135deg,#fff,#eee);
- color:#17121b;border:2px solid #d5b66b;border-radius:7px;
- position:relative;font-weight:bold;box-shadow:0 3px 7px #0008;
- cursor:pointer;padding:3px
+ width:49px;height:82px;padding:3px;
+ border:2px solid #d5bd85;border-radius:7px;
+ background:linear-gradient(135deg,#fff,#eee8d9);
+ color:#16121b;box-shadow:0 3px 8px #0009;
+ cursor:pointer;position:relative;
+ transition:.18s;overflow:hidden
 }
 .card.red{color:#c51d35}
-.card.selected{transform:translateY(-13px);border:3px solid #e8c66e}
-.rank{font-size:17px;line-height:20px}
-.suit{font-size:24px}
-.face{
- height:43px;margin-top:1px;border:1px solid #bd9b54;
- border-radius:3px;overflow:hidden;
- background:linear-gradient(135deg,#342044,#a57a38,#342044);
- color:#ffe6a1;display:flex;align-items:center;
- justify-content:center;font-size:25px;
- text-shadow:1px 2px 2px #000
+.card.selected{
+ transform:translateY(-13px);
+ border:3px solid #e8c66e;
+ box-shadow:0 0 12px #e8c66e
 }
-.face.king{background:linear-gradient(135deg,#193c31,#d0a344,#511d32)}
-.face.jack{background:linear-gradient(135deg,#203d65,#d5b76d,#542b39)}
-.face.queen{background:linear-gradient(135deg,#53204b,#d8b66d,#253e5b)}
+.corner{font-size:13px;font-weight:bold;line-height:14px}
+.suit{font-size:17px}
+.art{
+ height:48px;margin-top:1px;
+ border:1px solid #bd9b54;border-radius:3px;
+ overflow:hidden;background:#e6d3a2
+}
+.art svg{width:100%;height:100%;display:block}
+.number-art{
+ height:48px;display:flex;align-items:center;
+ justify-content:center;font-size:29px
+}
 button{
  background:linear-gradient(135deg,#8050ac,#43215f);
- color:white;border:1px solid #d8b66c;border-radius:10px;
- padding:11px 15px;margin:4px;font-weight:bold
+ color:white;border:1px solid #d8b66c;
+ border-radius:10px;padding:11px 14px;
+ margin:4px;font-weight:bold
 }
-#status{color:#f1d78f;min-height:25px}
+#status{color:#f1d78f;min-height:28px}
+.back{
+ background:repeating-linear-gradient(45deg,#39204f 0 5px,#58377a 5px 9px);
+ border:4px double #e6c46f;
+ color:#f5d98d;font-size:25px
+}
 </style>
 </head>
 <body>
+
 <h2>💜 دوستینو | بازی حکم</h2>
 <p>میز بازی چهار نفره</p>
 
@@ -72,7 +89,7 @@ button{
  <div class="player left"><div class="avatar">👤</div>بازیکن سوم</div>
  <div class="player right"><div class="avatar">👤</div>بازیکن چهارم</div>
  <div class="player bottom"><div class="avatar">👤</div>شما</div>
- <div class="center">🂠<br>خال حکم</div>
+ <div class="center">🂠<br>میز بازی</div>
 </div>
 
 <h3>کارت‌های شما</h3>
@@ -83,35 +100,78 @@ button{
 <button onclick="trump('♥ دل')">♥ دل</button>
 <button onclick="trump('♦ خشت')">♦ خشت</button>
 <button onclick="trump('♣ گشنیز')">♣ گشنیز</button>
+
 <p id="status">یک کارت را انتخاب کنید</p>
 
 <script>
 const cards=[
- ['K','♠','king'],['J','♠','jack'],['10','♠',''],
- ['A','♥',''],['K','♥','king'],['Q','♦','queen'],
- ['10','♦',''],['K','♣','king'],['Q','♣','queen'],
- ['J','♣','jack'],['9','♥',''],['8','♦',''],['7','♣','']
+ ['K','♠','king'],['J','♠','jack'],['10','♠'],
+ ['A','♥'],['K','♥','king'],['Q','♦','queen'],
+ ['10','♦'],['K','♣','king'],['Q','♣','queen'],
+ ['J','♣','jack'],['9','♥'],['8','♦'],['7','♣']
 ];
+
+function portrait(type,suit){
+ const colors={
+  king:['#243d35','#c49b43','#702e38'],
+  queen:['#54254f','#d8b96d','#29486b'],
+  jack:['#263d68','#d0a64f','#6c293a']
+ };
+ const c=colors[type];
+ const hair=type==='queen'?'#39202b':'#30201b';
+ const crown=type==='king'?'♛':type==='queen'?'♕':'♜';
+ return `
+ <svg viewBox="0 0 100 110" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+ <linearGradient id="robe" x2="1" y2="1">
+ <stop stop-color="${c[0]}"/>
+ <stop offset=".5" stop-color="${c[1]}"/>
+ <stop offset="1" stop-color="${c[2]}"/>
+ </linearGradient>
+ <linearGradient id="skin" x2="1" y2="1">
+ <stop stop-color="#f6d2a4"/>
+ <stop offset="1" stop-color="#bd805e"/>
+ </linearGradient>
+ </defs>
+ <rect width="100" height="110" fill="#ead9ac"/>
+ <path d="M7 110 Q10 67 34 65 L66 65 Q91 70 94 110Z" fill="url(#robe)" stroke="#75522d" stroke-width="2"/>
+ <path d="M35 68 L50 91 L65 68" fill="#f3e5c4"/>
+ <path d="M39 28 Q26 4 50 8 Q76 4 65 31 L70 60 Q51 79 30 58Z" fill="${hair}"/>
+ <ellipse cx="50" cy="43" rx="19" ry="25" fill="url(#skin)" stroke="#80543c"/>
+ <path d="M31 38 Q29 9 50 14 Q72 9 69 37 Q57 25 48 27 Q39 29 31 38" fill="${hair}"/>
+ <path d="M39 43h6 M56 43h6" stroke="#38251e" stroke-width="2" stroke-linecap="round"/>
+ <path d="M48 53 Q51 57 55 53" fill="none" stroke="#884b3c" stroke-width="1.5"/>
+ <path d="M44 62 Q51 67 58 62" fill="none" stroke="#8c403e" stroke-width="2"/>
+ <path d="M31 29 L50 5 L69 29" fill="none" stroke="#d6ac48" stroke-width="5"/>
+ <path d="M35 26 L50 12 L65 26Z" fill="#d9b24d" stroke="#7d5929" stroke-width="2"/>
+ <circle cx="50" cy="19" r="4" fill="#a82d43"/>
+ <path d="M25 75 L50 103 L75 75" fill="none" stroke="#e9c66c" stroke-width="3"/>
+ <text x="50" y="98" text-anchor="middle" font-size="17" fill="#fff0bd">${suit}</text>
+ <text x="50" y="109" text-anchor="middle" font-size="7" fill="#fff">${crown}</text>
+ </svg>`;
+}
 
 const area=document.getElementById('cards');
 
-cards.forEach((c)=>{
+cards.forEach(c=>{
  const b=document.createElement('button');
  const red=c[1]==='♥'||c[1]==='♦';
  b.className='card '+(red?'red':'');
- let face='';
+ let art='';
  if(c[2]){
-   const symbol=c[2]==='king'?'♛':c[2]==='queen'?'♕':'♞';
-   face='<div class="face '+c[2]+'">'+symbol+'</div>';
+  art='<div class="art">'+portrait(c[2],c[1])+'</div>';
  }else{
-   face='<div class="face">'+c[1]+'</div>';
+  art='<div class="number-art">'+c[1]+'</div>';
  }
- b.innerHTML='<div class="rank">'+c[0]+'</div>'+face+
- '<div class="suit">'+c[1]+'</div>';
+ b.innerHTML=
+ '<div class="corner">'+c[0]+' '+c[1]+'</div>'+
+ art+
+ '<div class="corner">'+c[1]+'</div>';
  b.onclick=()=>{
-   document.querySelectorAll('.card').forEach(x=>x.classList.remove('selected'));
-   b.classList.add('selected');
-   document.getElementById('status').textContent='کارت '+c[0]+c[1]+' انتخاب شد';
+  document.querySelectorAll('.card').forEach(x=>x.classList.remove('selected'));
+  b.classList.add('selected');
+  document.getElementById('status').textContent=
+  'کارت '+c[0]+' '+c[1]+' انتخاب شد';
  };
  area.appendChild(b);
 });
