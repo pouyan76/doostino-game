@@ -60,7 +60,7 @@ h2{color:#e8c879}
  border:1px solid #bd9b54;border-radius:3px;
  overflow:hidden;background:#e6d3a2
 }
-.art svg{width:100%;height:100%;display:block}
+.art svg,.art img{width:100%;height:100%;display:block;object-fit:contain;background:#fff;border-radius:5px}
 .number-art{
  height:48px;display:flex;align-items:center;
  justify-content:center;font-size:29px
@@ -112,43 +112,14 @@ const cards=[
 ];
 
 function portrait(type,suit){
- const colors={
-  king:['#243d35','#c49b43','#702e38'],
-  queen:['#54254f','#d8b96d','#29486b'],
-  jack:['#263d68','#d0a64f','#6c293a']
+ const suits={
+  '♠':'spades',
+  '♥':'hearts',
+  '♦':'diamonds',
+  '♣':'clubs'
  };
- const c=colors[type];
- const hair=type==='queen'?'#39202b':'#30201b';
- const crown=type==='king'?'♛':type==='queen'?'♕':'♜';
- return `
- <svg viewBox="0 0 100 110" xmlns="http://www.w3.org/2000/svg">
- <defs>
- <linearGradient id="robe" x2="1" y2="1">
- <stop stop-color="${c[0]}"/>
- <stop offset=".5" stop-color="${c[1]}"/>
- <stop offset="1" stop-color="${c[2]}"/>
- </linearGradient>
- <linearGradient id="skin" x2="1" y2="1">
- <stop stop-color="#f6d2a4"/>
- <stop offset="1" stop-color="#bd805e"/>
- </linearGradient>
- </defs>
- <rect width="100" height="110" fill="#ead9ac"/>
- <path d="M7 110 Q10 67 34 65 L66 65 Q91 70 94 110Z" fill="url(#robe)" stroke="#75522d" stroke-width="2"/>
- <path d="M35 68 L50 91 L65 68" fill="#f3e5c4"/>
- <path d="M39 28 Q26 4 50 8 Q76 4 65 31 L70 60 Q51 79 30 58Z" fill="${hair}"/>
- <ellipse cx="50" cy="43" rx="19" ry="25" fill="url(#skin)" stroke="#80543c"/>
- <path d="M31 38 Q29 9 50 14 Q72 9 69 37 Q57 25 48 27 Q39 29 31 38" fill="${hair}"/>
- <path d="M39 43h6 M56 43h6" stroke="#38251e" stroke-width="2" stroke-linecap="round"/>
- <path d="M48 53 Q51 57 55 53" fill="none" stroke="#884b3c" stroke-width="1.5"/>
- <path d="M44 62 Q51 67 58 62" fill="none" stroke="#8c403e" stroke-width="2"/>
- <path d="M31 29 L50 5 L69 29" fill="none" stroke="#d6ac48" stroke-width="5"/>
- <path d="M35 26 L50 12 L65 26Z" fill="#d9b24d" stroke="#7d5929" stroke-width="2"/>
- <circle cx="50" cy="19" r="4" fill="#a82d43"/>
- <path d="M25 75 L50 103 L75 75" fill="none" stroke="#e9c66c" stroke-width="3"/>
- <text x="50" y="98" text-anchor="middle" font-size="17" fill="#fff0bd">${suit}</text>
- <text x="50" y="109" text-anchor="middle" font-size="7" fill="#fff">${crown}</text>
- </svg>`;
+ const file=`assets/cards/${type}_${suits[suit]}.svg`;
+ return `<img src="${file}" alt="${type}" class="face-card">`;
 }
 
 const area=document.getElementById('cards');
