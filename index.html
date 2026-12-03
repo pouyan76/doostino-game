@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>حکم دوستینو</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#100b20;color:white;
+ font-family:Tahoma,Arial,sans-serif;
+ text-align:center;padding:12px;
+}
+header{font-size:21px;font-weight:bold;color:#f5d477;margin:10px}
+.info{
+ display:flex;justify-content:space-between;
+ background:#211638;border:1px solid #9c70ff;
+ border-radius:14px;padding:12px;margin:12px 0;
+}
+.table{
+ position:relative;background:radial-gradient(#493078,#201333);
+ border:5px solid #b78a42;border-radius:35px;
+ min-height:390px;padding:12px;
+ box-shadow:0 0 20px #853dff;
+}
+.player{
+ position:absolute;background:#17112b;
+ border:1px solid #a77aff;border-radius:14px;
+ padding:8px 12px;min-width:105px;
+}
+.player b{display:block;color:#ffe08b;margin-top:5px}
+.top{top:8px;left:50%;transform:translateX(-50%)}
+.left{left:5px;top:42%;transform:translateY(-50%)}
+.right{right:5px;top:42%;transform:translateY(-50%)}
+.bottom{bottom:8px;left:50%;transform:translateX(-50%)}
+.avatar{font-size:27px}
+.center{
+ position:absolute;top:42%;left:50%;
+ transform:translate(-50%,-50%);
+ width:70%;color:#ffe49b;font-size:22px;
+}
+.played{font-size:30px;margin:10px}
+.score{
+ display:flex;justify-content:space-around;
+ background:#211638;border:1px solid #a77aff;
+ border-radius:14px;padding:14px;margin:12px 0;
+}
+.hand-title{color:#f3d37b;margin:15px}
+.hand{
+ display:flex;flex-wrap:wrap;justify-content:center;gap:6px;
+}
+.card{
+ width:53px;height:76px;border-radius:8px;
+ border:2px solid #e8d9b8;background:#fff;color:#161616;
+ font-size:19px;font-weight:bold;
+ display:flex;align-items:center;justify-content:center;
+ box-shadow:0 3px 7px #0008;
+}
+.card.red{color:#d92743}
+.card:active{transform:translateY(-8px);border-color:#f5c64c}
+.actions{display:flex;gap:8px;margin-top:18px}
+button{
+ flex:1;border:0;border-radius:12px;padding:14px 5px;
+ background:linear-gradient(135deg,#9b50f5,#5422a4);
+ color:white;font-size:15px;font-weight:bold;
+}
+button:active{opacity:.7}
+#status{color:#f6d77c;margin:12px}
+</style>
+</head>
+<body>
+<header>💜 دوستینو | بازی حکم</header>
+
+<div class="info">
+ <span>🏆 میز شماره ۱</span>
+ <span>⏱ زمان نوبت: ۴۵</span>
+</div>
+
+<div class="table">
+ <div class="player top">
+  <div class="avatar">👨🏻</div>علی
+  <b>تیم آبی</b>
+ </div>
+ <div class="player left">
+  <div class="avatar">👩🏻</div>مینا
+  <b>تیم قرمز</b>
+ </div>
+ <div class="player right">
+  <div class="avatar">👨🏽</div>رضا
+  <b>تیم قرمز</b>
+ </div>
+ <div class="player bottom">
+  <div class="avatar">👩🏻‍🦱</div>شما
+  <b>تیم آبی</b>
+ </div>
+ <div class="center">
+  <div>♠️ خال حکم: پیک</div>
+  <div class="played" id="played">🂠 🂠 🂠 🂠</div>
+  <small id="turn">در انتظار شروع بازی</small>
+ </div>
+</div>
+
+<div class="score">
+ <div>🔵 تیم آبی<br><b id="blue">۰</b> دست</div>
+ <div>🔴 تیم قرمز<br><b id="red">۰</b> دست</div>
+</div>
+
+<div class="hand-title">🃏 کارت‌های شما</div>
+<div class="hand" id="hand"></div>
+
+<div id="status">برای آزمایش، یکی از کارت‌ها را لمس کن.</div>
+
+<div class="actions">
+ <button onclick="chooseSuit('♠️ پیک')">♠️ پیک</button>
+ <button onclick="chooseSuit('♥️ دل')">♥️ دل</button>
+ <button onclick="chooseSuit('♦️ خشت')">♦️ خشت</button>
+ <button onclick="chooseSuit('♣️ گشنیز')">♣️ گشنیز</button>
+</div>
+
+<div class="actions">
+ <button onclick="leaveGame()">🚪 خروج از بازی</button>
+</div>
+
+<script>
+const tg = window.Telegram?.WebApp;
+if(tg){
+ tg.ready();
+ tg.expand();
+}
+
+const cards = [
+ ["K","♠"],["Q","♠"],["10","♠"],
+ ["A","♥"],["K","♥"],["Q","♦"],
+ ["10","♦"],["K","♣"],["Q","♣"],["J","♣"],
+ ["9","♥"],["8","♦"],["7","♣"]
+];
+
+const hand = document.getElementById("hand");
+
+function renderCards(){
+ hand.innerHTML="";
+ cards.forEach((card,index)=>{
+  const el=document.createElement("button");
+  el.className="card "+(["♥","♦"].includes(card[1])?"red":"");
+  el.textContent=card[0]+card[1];
+  el.onclick=()=>playCard(index);
+  hand.appendChild(el);
+ });
+}
+
+function playCard(index){
+ const card=cards.splice(index,1)[0];
+ document.getElementById("played").textContent=card[0]+card[1];
+ document.getElementById("status").textContent=
+  "کارت "+card[0]+card[1]+" انتخاب شد.";
+ renderCards();
+}
+
+function chooseSuit(suit){
+ document.getElementById("status").textContent=
+  "خال انتخاب‌شده: "+suit;
+}
+
+function leaveGame(){
+ if(tg) tg.close();
+ else document.getElementById("status").textContent="خروج از صفحه آزمایشی";
+}
+
+renderCards();
+</script>
+</body>
+</html>
