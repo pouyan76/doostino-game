@@ -174,13 +174,30 @@ if(tg){
 }
 
 function selectLeague(league){
+ const allowed=['bronze','silver','gold'];
  const names={
   bronze:'برنزی',
   silver:'نقره‌ای',
   gold:'طلایی'
  };
- document.getElementById('status').textContent=
-  'لیگ '+names[league]+' انتخاب شد. برای فعال شدن ورود به صف، اتصال امن به ربات باید تکمیل شود.';
+ const status=document.getElementById('status');
+ const tg=window.Telegram && window.Telegram.WebApp;
+
+ if(!allowed.includes(league)){
+  status.textContent='لیگ انتخاب‌شده معتبر نیست.';
+  return;
+ }
+
+ if(!tg || !tg.sendData){
+  status.textContent='لطفاً مینی‌اپ را از داخل ربات دوستینو باز کن.';
+  return;
+ }
+
+ status.textContent='در حال ارسال درخواست ورود به لیگ '+names[league]+'...';
+ tg.sendData(JSON.stringify({
+  action:'join_league',
+  league:league
+ }));
 }
 </script>
 
