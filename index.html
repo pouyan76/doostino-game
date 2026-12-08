@@ -3,153 +3,186 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>حکم دوستینو</title>
+<meta name="theme-color" content="#130b22">
+<title>لیگ‌های حکم | دوستینو</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;background:#10091d;color:#fff;
- font-family:Tahoma;text-align:center;padding:12px
+ margin:0;padding:18px 14px 35px;
+ background:radial-gradient(circle at top,#352052,#130b22 65%);
+ color:#fff;font-family:Tahoma,sans-serif;
+ text-align:center;min-height:100vh
 }
-h2{color:#e8c879}
-.table{
- height:350px;position:relative;margin:15px 0;
- border:9px ridge #bd9149;border-radius:38px;
- background:radial-gradient(ellipse,#27865d,#10432f 75%);
- box-shadow:0 10px 25px #000
+.header{padding:18px 5px 22px}
+.logo{
+ width:76px;height:76px;margin:auto auto 12px;
+ border-radius:24px;
+ display:flex;align-items:center;justify-content:center;
+ background:linear-gradient(135deg,#a66be0,#51247d);
+ border:2px solid #e9ca78;
+ box-shadow:0 0 28px #a66be055;
+ font-size:39px
 }
-.player{
- position:absolute;background:#251735;
- border:2px solid #d6b66e;border-radius:12px;
- padding:6px 10px;font-size:12px
+h1{font-size:23px;color:#f1d68e;margin:8px 0}
+.subtitle{font-size:13px;color:#c9bad9;line-height:2}
+.wallet{
+ max-width:440px;margin:0 auto 22px;padding:14px;
+ border:1px solid #9473b9;border-radius:16px;
+ background:#ffffff0c;color:#ead8a6;font-size:13px;
+ line-height:2
 }
-.avatar{
- width:38px;height:38px;border-radius:50%;
- background:linear-gradient(135deg,#d9bd79,#60417c);
- margin:auto;font-size:25px
+.section-title{font-size:18px;color:#f0d58e;margin:20px 0}
+.leagues{max-width:460px;margin:auto;display:grid;gap:16px}
+.league{
+ position:relative;overflow:hidden;
+ padding:19px 16px;border-radius:21px;
+ background:linear-gradient(145deg,#342044,#21142f);
+ border:1px solid #94734d;
+ box-shadow:0 9px 22px #0005;
+ text-align:center
 }
-.top{top:4px;left:40%}
-.bottom{bottom:4px;left:40%}
-.left{left:4px;top:43%}
-.right{right:4px;top:43%}
-.center{
- position:absolute;top:43%;left:30%;width:40%;
- font-size:22px;color:#ffe4a0
+.league:before{
+ content:"";position:absolute;top:-50px;right:-45px;
+ width:130px;height:130px;border-radius:50%;
+ background:#ffffff08
 }
-.cards{
- display:flex;flex-wrap:wrap;justify-content:center;
- gap:6px;direction:ltr;margin:15px auto
+.league h2{font-size:20px;margin:4px 0 15px}
+.bronze h2{color:#e4b17e}
+.silver h2{color:#dce1ed}
+.gold h2{color:#f5d36f}
+.details{
+ display:grid;grid-template-columns:1fr 1fr;gap:9px;
+ margin:12px 0 16px
 }
-.card{
- width:66px;height:112px;padding:3px;
- border:2px solid #d5bd85;border-radius:7px;
- background:linear-gradient(135deg,#fff,#eee8d9);
- color:#16121b;box-shadow:0 3px 8px #0009;
- cursor:pointer;position:relative;
- transition:.18s;overflow:hidden
+.detail{
+ padding:11px 5px;border-radius:12px;
+ background:#ffffff0c;border:1px solid #ffffff12
 }
-.card.red{color:#c51d35}
-.card.selected{
- transform:translateY(-13px);
- border:3px solid #e8c66e;
- box-shadow:0 0 12px #e8c66e
-}
-.corner{font-size:13px;font-weight:bold;line-height:14px}
-.suit{font-size:17px}
-.art{
- height:76px;margin-top:2px;
- border:1px solid #bd9b54;border-radius:3px;
- overflow:hidden;background:#e6d3a2
-}
-.art svg,.art img,.art .face-card{width:100%;height:100%;display:block;object-fit:contain;background:#fff;border-radius:5px}
-.number-art{
- height:76px;display:flex;align-items:center;
- justify-content:center;font-size:29px
-}
+.detail small{display:block;color:#c8b9d5;font-size:11px;margin-bottom:8px}
+.detail strong{font-size:17px;color:#f4d990}
+.note{font-size:11px;color:#bcaecb;line-height:2}
 button{
- background:linear-gradient(135deg,#8050ac,#43215f);
- color:white;border:1px solid #d8b66c;
- border-radius:10px;padding:11px 14px;
- margin:4px;font-weight:bold
+ width:100%;padding:14px;border:0;border-radius:12px;
+ background:linear-gradient(135deg,#e7c879,#b68a3e);
+ color:#271832;font-size:14px;font-weight:bold;
+ font-family:Tahoma;cursor:pointer
 }
-#status{color:#f1d78f;min-height:28px}
-.back{
- background:repeating-linear-gradient(45deg,#39204f 0 5px,#58377a 5px 9px);
- border:4px double #e6c46f;
- color:#f5d98d;font-size:25px
+button:active{transform:scale(.98)}
+.rules{
+ max-width:460px;margin:22px auto 0;padding:15px;
+ border:1px solid #6e5585;border-radius:16px;
+ background:#ffffff08;text-align:right;
+ color:#d5c8e0;font-size:12px;line-height:2.3
+}
+.rules h3{color:#f0d58e;text-align:center;margin:0 0 8px}
+.footer{margin-top:24px;color:#897b9a;font-size:11px}
+#status{
+ max-width:460px;margin:14px auto;
+ color:#f2d990;font-size:12px;line-height:2;
+ min-height:25px
 }
 </style>
 </head>
 <body>
 
-<h2>💜 دوستینو | بازی حکم</h2>
-<p>میز بازی چهار نفره</p>
+<header class="header">
+ <div class="logo">🃏</div>
+ <h1>دوستینو | لیگ‌های حکم</h1>
+ <div class="subtitle">
+  وارد رقابت شو، بازی کن و الماس جایزه بگیر
+ </div>
+</header>
 
-<div class="table">
- <div class="player top"><div class="avatar">👤</div>بازیکن دوم</div>
- <div class="player left"><div class="avatar">👤</div>بازیکن سوم</div>
- <div class="player right"><div class="avatar">👤</div>بازیکن چهارم</div>
- <div class="player bottom"><div class="avatar">👤</div>شما</div>
- <div class="center">🂠<br>میز بازی</div>
+<div class="wallet">
+ 💰 موجودی سکه و الماس شما<br>
+ <span>پس از اتصال به ربات نمایش داده می‌شود</span>
 </div>
 
-<h3>کارت‌های شما</h3>
-<div class="cards" id="cards"></div>
+<h2 class="section-title">🏆 انتخاب لیگ مسابقه</h2>
 
-<h3>انتخاب خال حکم</h3>
-<button onclick="trump('♠ پیک')">♠ پیک</button>
-<button onclick="trump('♥ دل')">♥ دل</button>
-<button onclick="trump('♦ خشت')">♦ خشت</button>
-<button onclick="trump('♣ گشنیز')">♣ گشنیز</button>
+<div class="leagues">
 
-<p id="status">یک کارت را انتخاب کنید</p>
+ <section class="league bronze">
+  <h2>🥉 لیگ برنزی</h2>
+  <div class="details">
+   <div class="detail">
+    <small>ورودی هر بازیکن</small>
+    <strong>۱۰۰ سکه</strong>
+   </div>
+   <div class="detail">
+    <small>جایزه هر برنده</small>
+    <strong>۱۵۰ الماس</strong>
+   </div>
+  </div>
+  <div class="note">۴ بازیکن در هر مسابقه · جایزه تیم برنده ۳۰۰ الماس</div>
+  <button onclick="selectLeague('bronze')">انتخاب لیگ برنزی</button>
+ </section>
+
+ <section class="league silver">
+  <h2>🥈 لیگ نقره‌ای</h2>
+  <div class="details">
+   <div class="detail">
+    <small>ورودی هر بازیکن</small>
+    <strong>۲۰۰ سکه</strong>
+   </div>
+   <div class="detail">
+    <small>جایزه هر برنده</small>
+    <strong>۲۵۰ الماس</strong>
+   </div>
+  </div>
+  <div class="note">۴ بازیکن در هر مسابقه · جایزه تیم برنده ۵۰۰ الماس</div>
+  <button onclick="selectLeague('silver')">انتخاب لیگ نقره‌ای</button>
+ </section>
+
+ <section class="league gold">
+  <h2>🥇 لیگ طلایی</h2>
+  <div class="details">
+   <div class="detail">
+    <small>ورودی هر بازیکن</small>
+    <strong>۳۰۰ سکه</strong>
+   </div>
+   <div class="detail">
+    <small>جایزه هر برنده</small>
+    <strong>۴۰۰ الماس</strong>
+   </div>
+  </div>
+  <div class="note">۴ بازیکن در هر مسابقه · جایزه تیم برنده ۸۰۰ الماس</div>
+  <button onclick="selectLeague('gold')">انتخاب لیگ طلایی</button>
+ </section>
+
+</div>
+
+<div id="status"></div>
+
+<div class="rules">
+ <h3>📜 قوانین لیگ‌ها</h3>
+ • هر مسابقه با ۴ بازیکن برگزار می‌شود.<br>
+ • ورودی هر بازیکن بر اساس لیگ انتخابی است.<br>
+ • جایزه تیم برنده به‌طور مساوی بین دو عضو تیم تقسیم می‌شود.<br>
+ • ورود به صف و انصراف باید از طریق ربات و با ثبت تراکنش انجام شود.
+</div>
+
+<div class="footer">DOOSTINO · بازی حکم</div>
 
 <script>
-const cards=[
- ['K','♠','king'],['J','♠','jack'],['10','♠'],
- ['A','♥'],['K','♥','king'],['Q','♦','queen'],
- ['10','♦'],['K','♣','king'],['Q','♣','queen'],
- ['J','♣','jack'],['9','♥'],['8','♦'],['7','♣']
-];
+const tg = window.Telegram && window.Telegram.WebApp;
 
-function portrait(type,suit){
- const suits={
-  '♠':'spades',
-  '♥':'hearts',
-  '♦':'diamonds',
-  '♣':'clubs'
- };
- const file=`assets/cards/${type}_${suits[suit]}.svg`;
- return `<img src="${file}" alt="${type}" class="face-card">`;
+if(tg){
+ tg.ready();
+ tg.expand();
 }
 
-const area=document.getElementById('cards');
-
-cards.forEach(c=>{
- const b=document.createElement('button');
- const red=c[1]==='♥'||c[1]==='♦';
- b.className='card '+(red?'red':'');
- let art='';
- if(c[2]){
-  art='<div class="art">'+portrait(c[2],c[1])+'</div>';
- }else{
-  art='<div class="number-art">'+c[1]+'</div>';
- }
- b.innerHTML=
- '<div class="corner">'+c[0]+' '+c[1]+'</div>'+
- art+
- '<div class="corner">'+c[1]+'</div>';
- b.onclick=()=>{
-  document.querySelectorAll('.card').forEach(x=>x.classList.remove('selected'));
-  b.classList.add('selected');
-  document.getElementById('status').textContent=
-  'کارت '+c[0]+' '+c[1]+' انتخاب شد';
+function selectLeague(league){
+ const names={
+  bronze:'برنزی',
+  silver:'نقره‌ای',
+  gold:'طلایی'
  };
- area.appendChild(b);
-});
-
-function trump(s){
- document.getElementById('status').textContent='خال حکم انتخاب شد: '+s;
+ document.getElementById('status').textContent=
+  'لیگ '+names[league]+' انتخاب شد. برای فعال شدن ورود به صف، اتصال امن به ربات باید تکمیل شود.';
 }
 </script>
+
 </body>
 </html>
