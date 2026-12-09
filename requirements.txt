@@ -1,0 +1,5 @@
+python-telegram-bot==21.10
+python-dotenv==1.2.4
+httpx==0.29.0
+fastapi
+uvicorn[standard]
